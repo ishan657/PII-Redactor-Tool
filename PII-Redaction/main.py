@@ -84,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
     """
     args = parse_args(argv)
 
-    input_path  = Path(args.input)
+    input_path = Path(args.input)
     output_path = Path(args.output)
 
     # --- Validation ---
@@ -130,9 +130,9 @@ def main(argv: list[str] | None = None) -> int:
 
     t0 = time.perf_counter()
 
-    mapping   = PIIMapping()
+    mapping = PIIMapping()
     generator = FakeGenerator(mapping, seed=args.seed)
-    redactor  = Redactor(mapping, generator)
+    redactor = Redactor(mapping, generator)
     processor = DocumentProcessor(redactor)
 
     try:
@@ -156,7 +156,9 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-def _print_evaluation_report(metrics: "PIIMetrics", args: argparse.Namespace) -> None:  # type: ignore[name-defined]
+def _print_evaluation_report(  # type: ignore[name-defined]
+    metrics: "PIIMetrics", args: argparse.Namespace
+) -> None:
     """Print a formatted evaluation summary to stdout.
 
     Args:

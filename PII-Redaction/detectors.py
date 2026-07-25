@@ -24,6 +24,8 @@ import spacy
 from presidio_analyzer import AnalyzerEngine, RecognizerResult
 
 from config import (
+    ENTITY_STOPWORDS,
+    MIN_ENTITY_LENGTH,
     PRESIDIO_ENTITIES,
     PRESIDIO_LANGUAGE,
     PRESIDIO_MIN_SCORE,
@@ -95,6 +97,26 @@ def detect_with_regex(text: str) -> list[dict[str, Any]]:
     return spans
 
 
+def _is_false_positive(text: str) -> bool:
+    """Return True if *text* is a likely false-positive (stopword or too short).
+
+    Applied only to NER-based spans (spaCy / Presidio), not to regex hits,
+    because regex patterns are already precise and anchored.
+
+    Args:
+        text: The candidate entity text as extracted from the document.
+
+    Returns:
+        ``True`` if the span should be suppressed.
+    """
+    stripped = text.strip()
+    if len(stripped) < MIN_ENTITY_LENGTH:
+        return True
+    if stripped.lower() in ENTITY_STOPWORDS:
+        return True
+    return False
+
+
 def detect_with_spacy(text: str) -> list[dict[str, Any]]:
     """Run spaCy NER on *text* and keep entities with PII labels.
 
@@ -108,7 +130,7 @@ def detect_with_spacy(text: str) -> list[dict[str, Any]]:
     doc = nlp(text)
     spans: list[dict[str, Any]] = []
     for ent in doc.ents:
-        if ent.label_ in SPACY_PII_LABELS:
+        if ent.label_ in SPACY_PII_LABELS and not _is_false_positive(ent.text):
             spans.append(
                 {
                     "start": ent.start_char,
@@ -145,12 +167,13 @@ def detect_with_presidio(text: str) -> list[dict[str, Any]]:
 
     spans: list[dict[str, Any]] = []
     for r in results:
-        if r.score >= PRESIDIO_MIN_SCORE:
+        span_text = text[r.start:r.end]
+        if r.score >= PRESIDIO_MIN_SCORE and not _is_false_positive(span_text):
             spans.append(
                 {
                     "start": r.start,
                     "end": r.end,
-                    "text": text[r.start : r.end],
+                    "text": span_text,
                     "type": r.entity_type,
                     "score": r.score,
                 }

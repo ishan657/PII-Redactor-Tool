@@ -22,6 +22,27 @@ SPACY_PII_LABELS: list[str] = [
 ]
 
 # ---------------------------------------------------------------------------
+# False-positive suppression
+# ---------------------------------------------------------------------------
+
+# Tokens shorter than this (in characters) are skipped as likely noise.
+# Applies ONLY to spaCy / Presidio named-entity spans, not to regex hits.
+MIN_ENTITY_LENGTH: int = 4
+
+# Common English words that should never be treated as PII regardless of
+# what NER assigns them.  Lower-case comparison is used.
+ENTITY_STOPWORDS: set[str] = {
+    "email", "phone", "name", "date", "address", "company", "id",
+    "pan", "ssn", "dob", "fax", "url", "web", "ref", "no", "ny",
+    "ca", "tx", "fl", "wa", "il", "pa", "oh", "ga", "nc", "mi",
+    "confidential", "internal", "private", "draft", "copy",
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+    "monday", "tuesday", "wednesday", "thursday", "friday",
+    "saturday", "sunday", "inc", "ltd", "llc", "corp", "co",
+}
+
+# ---------------------------------------------------------------------------
 # Presidio recogniser language
 # ---------------------------------------------------------------------------
 PRESIDIO_LANGUAGE: str = "en"

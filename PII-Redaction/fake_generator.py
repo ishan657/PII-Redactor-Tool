@@ -81,7 +81,7 @@ class FakeGenerator:
         generators = {
             "PERSON":       self._fake_person,
             "EMAIL":        self._fake_email,
-            "EMAIL_ADDRESS":self._fake_email,
+            "EMAIL_ADDRESS": self._fake_email,
             "PHONE":        self._fake_phone,
             "PHONE_NUMBER": self._fake_phone,
             "ORG":          self._fake_company,

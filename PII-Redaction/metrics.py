@@ -66,10 +66,10 @@ def compute_metrics(
     fn = len(gold_set - detected_set)
 
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
-    recall    = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-    f1        = (2 * precision * recall / (precision + recall)
-                 if (precision + recall) > 0 else 0.0)
-    accuracy  = tp / (tp + fp + fn) if (tp + fp + fn) > 0 else 0.0
+    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    f1 = (2 * precision * recall / (precision + recall)
+          if (precision + recall) > 0 else 0.0)
+    accuracy = tp / (tp + fp + fn) if (tp + fp + fn) > 0 else 0.0
 
     # Per-type breakdown
     all_types = {_normalise_type(s["type"]) for s in detected + gold}
@@ -80,8 +80,8 @@ def compute_metrics(
         tp_t = len(det_t & gld_t)
         fp_t = len(det_t - gld_t)
         fn_t = len(gld_t - det_t)
-        p_t  = tp_t / (tp_t + fp_t) if (tp_t + fp_t) > 0 else 0.0
-        r_t  = tp_t / (tp_t + fn_t) if (tp_t + fn_t) > 0 else 0.0
+        p_t = tp_t / (tp_t + fp_t) if (tp_t + fp_t) > 0 else 0.0
+        r_t = tp_t / (tp_t + fn_t) if (tp_t + fn_t) > 0 else 0.0
         f1_t = (2 * p_t * r_t / (p_t + r_t) if (p_t + r_t) > 0 else 0.0)
         by_type[pii_type] = {
             "tp": tp_t, "fp": fp_t, "fn": fn_t,
