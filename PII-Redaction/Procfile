@@ -1,0 +1,1 @@
+web: python main.py tests/sample_input.docx output_redacted.docx --evaluate

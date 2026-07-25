@@ -1,0 +1,54 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# === Virtual environments ===
+.env
+.venv/
+venv/
+env/
+
+# === Testing & Coverage ===
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+.hypothesis/
+
+# === Logs ===
+*.log
+pii_redaction.log
+
+# === IDE ===
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# === Generated files (keep in repo for demo; uncomment to ignore) ===
+# tests/sample_output.docx
+# evaluation_metrics.json
+
+# === Secrets ===
+.env
+*.pem
+*.key
+secrets.json
